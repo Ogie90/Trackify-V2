@@ -92,7 +92,13 @@ const Clients = () => {
         </div>
 
         {filtered.length === 0 && (
-          <div className="py-12 text-center text-sm text-muted-foreground">No clients match your search.</div>
+          <EmptyState
+            icon={Users}
+            title="No clients yet"
+            description="Add your first client to get started."
+            actionLabel="Add Client"
+            actionTo="/add-client"
+          />
         )}
       </div>
     </AppShell>

@@ -102,6 +102,8 @@ const WaitingOnClient = () => {
             </div>
           )}
         </section>
+        </>
+        )}
       </div>
     </AppShell>
   );

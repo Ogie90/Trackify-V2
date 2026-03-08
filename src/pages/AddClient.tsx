@@ -7,9 +7,11 @@ import { useToast } from '@/hooks/use-toast';
 
 const AddClient = () => {
   const navigate = useNavigate();
+  const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    toast({ title: 'Client added successfully', description: 'You can now create proposals for this client.' });
     navigate('/dashboard');
   };
 

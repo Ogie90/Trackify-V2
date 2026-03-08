@@ -87,7 +87,13 @@ const Proposals = () => {
             </tbody>
           </table>
           {filtered.length === 0 && (
-            <div className="py-12 text-center text-sm text-muted-foreground">No proposals match your filters.</div>
+            <EmptyState
+              icon={FileText}
+              title="No proposals yet"
+              description="Create your first proposal to start tracking."
+              actionLabel="New Proposal"
+              actionTo="/proposals/new"
+            />
           )}
         </div>
       </div>

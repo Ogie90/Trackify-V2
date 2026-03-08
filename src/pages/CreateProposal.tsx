@@ -123,7 +123,7 @@ const CreateProposal = () => {
 
             <div className="flex items-center gap-3">
               <Button variant="outline" onClick={() => setPreview(false)}>Back to Edit</Button>
-              <Button className="gap-1.5" onClick={() => navigate('/proposals')}>
+              <Button className="gap-1.5" onClick={() => { toast({ title: 'Proposal sent successfully', description: 'Your client will receive it shortly.' }); navigate('/proposals'); }}>
                 <Send className="h-4 w-4" />Send Proposal
               </Button>
             </div>

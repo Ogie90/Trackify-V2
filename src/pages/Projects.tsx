@@ -96,7 +96,13 @@ const Projects = () => {
         </div>
 
         {filtered.length === 0 && (
-          <div className="py-12 text-center text-sm text-muted-foreground">No projects match your filters.</div>
+          <EmptyState
+            icon={FolderKanban}
+            title="No projects yet"
+            description="Projects appear here once a proposal is approved."
+            actionLabel="View Proposals"
+            actionTo="/proposals"
+          />
         )}
       </div>
     </AppShell>

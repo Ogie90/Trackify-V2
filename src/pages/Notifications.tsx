@@ -116,6 +116,12 @@ const Notifications = () => {
           )}
         </div>
 
+        {notifications.length === 0 || notifications.every((n) => n.read) ? (
+          notifications.length === 0 ? (
+            <EmptyState icon={Bell} title="No notifications" description="You're all caught up — nothing to see here." />
+          ) : null
+        ) : null}
+
         <Card className="divide-y divide-border">
           {notifications.map((notification) => {
             const config = typeConfig[notification.type];
