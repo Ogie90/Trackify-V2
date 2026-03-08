@@ -27,6 +27,14 @@ const WaitingOnClient = () => {
           </p>
         </div>
 
+        {waitingProposals.length === 0 && waitingProjects.length === 0 ? (
+          <EmptyState
+            icon={CheckCircle}
+            title="All caught up"
+            description="No items are waiting on client action right now."
+          />
+        ) : (
+        <>
         {/* Proposals awaiting approval */}
         <section className="space-y-3">
           <div className="flex items-center gap-2">
