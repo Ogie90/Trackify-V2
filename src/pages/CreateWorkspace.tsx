@@ -19,7 +19,7 @@ const CreateWorkspace = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    navigate('/dashboard');
+    navigate('/onboarding');
   };
 
   return (
