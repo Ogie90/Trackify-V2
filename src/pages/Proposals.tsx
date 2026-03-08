@@ -4,9 +4,12 @@ import { AppShell } from '@/components/layout/AppShell';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/shared/StatusBadge';
-import { proposals, type Status } from '@/data/dummy-data';
+import { useProposals } from '@/hooks/use-data';
+import type { Status } from '@/types';
 import { Search, Plus, FileText } from 'lucide-react';
 import { EmptyState } from '@/components/shared/EmptyState';
+import { PageSkeleton } from '@/components/shared/PageSkeleton';
+import { ErrorState } from '@/components/shared/ErrorState';
 
 const statusFilters: { value: Status | 'all'; label: string }[] = [
   { value: 'all', label: 'All' },
@@ -19,8 +22,13 @@ const Proposals = () => {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<Status | 'all'>('all');
   const navigate = useNavigate();
+  const { data: proposals, isLoading, error, refetch } = useProposals();
 
-  const filtered = proposals.filter((p) => {
+  if (isLoading) return <AppShell><PageSkeleton /></AppShell>;
+  if (error) return <AppShell><ErrorState onRetry={() => refetch()} /></AppShell>;
+
+  const all = proposals ?? [];
+  const filtered = all.filter((p) => {
     const matchSearch = p.title.toLowerCase().includes(search.toLowerCase()) || p.client.toLowerCase().includes(search.toLowerCase());
     const matchFilter = filter === 'all' || p.status === filter;
     return matchSearch && matchFilter;
@@ -29,18 +37,16 @@ const Proposals = () => {
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold text-foreground">Proposals</h1>
-            <p className="text-sm text-muted-foreground">{proposals.length} total proposals</p>
+            <p className="text-sm text-muted-foreground">{all.length} total proposals</p>
           </div>
           <Button asChild>
             <Link to="/proposals/new"><Plus className="mr-2 h-4 w-4" />New Proposal</Link>
           </Button>
         </div>
 
-        {/* Search & Filters */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -55,7 +61,6 @@ const Proposals = () => {
           </div>
         </div>
 
-        {/* Table */}
         <div className="overflow-hidden rounded-xl border border-border">
           <table className="w-full">
             <thead>
@@ -69,11 +74,7 @@ const Proposals = () => {
             </thead>
             <tbody>
               {filtered.map((p) => (
-                <tr
-                  key={p.id}
-                  className="border-b border-border last:border-0 transition-colors hover:bg-accent/50 cursor-pointer"
-                  onClick={() => navigate(`/proposals/${p.id}`)}
-                >
+                <tr key={p.id} className="border-b border-border last:border-0 transition-colors hover:bg-accent/50 cursor-pointer" onClick={() => navigate(`/proposals/${p.id}`)}>
                   <td className="px-4 py-3">
                     <p className="text-sm font-medium text-foreground">{p.title}</p>
                     <p className="text-xs text-muted-foreground">{p.proposalId}</p>
@@ -87,13 +88,7 @@ const Proposals = () => {
             </tbody>
           </table>
           {filtered.length === 0 && (
-            <EmptyState
-              icon={FileText}
-              title="No proposals yet"
-              description="Create your first proposal to start tracking."
-              actionLabel="New Proposal"
-              actionTo="/proposals/new"
-            />
+            <EmptyState icon={FileText} title="No proposals yet" description="Create your first proposal to start tracking." actionLabel="New Proposal" actionTo="/proposals/new" />
           )}
         </div>
       </div>

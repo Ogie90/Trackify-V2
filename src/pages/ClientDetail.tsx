@@ -4,9 +4,12 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { StatusBadge } from '@/components/shared/StatusBadge';
-import { clients, proposals, projects, type CollaborationStatus } from '@/data/dummy-data';
+import { useClient, useProposals, useProjects } from '@/hooks/use-data';
+import type { CollaborationStatus } from '@/types';
 import { Building2, Mail, ArrowLeft, Plus, FileText, FolderKanban, StickyNote } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { PageSkeleton } from '@/components/shared/PageSkeleton';
+import { ErrorState } from '@/components/shared/ErrorState';
 
 const statusStyle: Record<CollaborationStatus, { label: string; className: string }> = {
   active: { label: 'Active', className: 'bg-emerald-500/15 text-emerald-600 border-emerald-500/20' },
@@ -16,29 +19,25 @@ const statusStyle: Record<CollaborationStatus, { label: string; className: strin
 
 const ClientDetail = () => {
   const { id } = useParams();
-  const client = clients.find((c) => c.id === id);
+  const { data: client, isLoading, error, refetch } = useClient(id!);
+  const { data: allProposals } = useProposals();
+  const { data: allProjects } = useProjects();
 
-  if (!client) {
-    return (
-      <AppShell>
-        <div className="py-20 text-center text-muted-foreground">Client not found.</div>
-      </AppShell>
-    );
-  }
+  if (isLoading) return <AppShell><PageSkeleton /></AppShell>;
+  if (error) return <AppShell><ErrorState onRetry={() => refetch()} /></AppShell>;
+  if (!client) return <AppShell><div className="py-20 text-center text-muted-foreground">Client not found.</div></AppShell>;
 
-  const clientProposals = proposals.filter((p) => p.client === client.company);
-  const clientProjects = projects.filter((p) => p.client === client.company);
+  const clientProposals = (allProposals ?? []).filter((p) => p.client === client.company);
+  const clientProjects = (allProjects ?? []).filter((p) => p.client === client.company);
   const st = statusStyle[client.status];
 
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* Back + Header */}
         <div>
           <Button variant="ghost" size="sm" asChild className="mb-4">
             <Link to="/clients"><ArrowLeft className="mr-1.5 h-3.5 w-3.5" />Back to Clients</Link>
           </Button>
-
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-center gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-muted">
@@ -61,7 +60,6 @@ const ClientDetail = () => {
           </div>
         </div>
 
-        {/* Tabs */}
         <Tabs defaultValue="proposals">
           <TabsList>
             <TabsTrigger value="proposals" className="gap-1.5"><FileText className="h-3.5 w-3.5" />Proposals ({clientProposals.length})</TabsTrigger>
