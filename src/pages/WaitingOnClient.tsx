@@ -3,7 +3,8 @@ import { AppShell } from '@/components/layout/AppShell';
 import { Card } from '@/components/ui/card';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { proposals, projects } from '@/data/dummy-data';
-import { FileText, FolderKanban, Clock, AlertTriangle } from 'lucide-react';
+import { FileText, FolderKanban, Clock, AlertTriangle, CheckCircle } from 'lucide-react';
+import { EmptyState } from '@/components/shared/EmptyState';
 
 const WaitingOnClient = () => {
   const waitingProposals = proposals.filter((p) => p.status === 'approval');
