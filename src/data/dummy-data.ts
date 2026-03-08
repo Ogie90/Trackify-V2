@@ -1,4 +1,4 @@
-export type Status = 'draft' | 'approval' | 'progress' | 'waiting' | 'completed';
+export type Status = 'draft' | 'approval' | 'approved' | 'progress' | 'waiting' | 'completed';
 export type CollaborationStatus = 'active' | 'paused' | 'completed';
 
 export interface Client {
@@ -24,8 +24,11 @@ export interface Proposal {
   proposalId: string;
   client: string;
   title: string;
+  description: string;
   price: number;
   sentDate: string;
+  deadline: string;
+  terms: string;
   status: Status;
 }
 
@@ -35,6 +38,8 @@ export interface Project {
   client: string;
   stage: Status;
   dueDate: string;
+  startDate: string;
+  proposalId: string;
   fileCount: number;
   lastUpdate: string;
   team: TeamMember[];
@@ -63,8 +68,11 @@ export const proposals: Proposal[] = [
     proposalId: 'PRO-001',
     client: 'Bloom Studio',
     title: 'Website Redesign',
+    description: 'Complete redesign of the corporate website including new information architecture, responsive design, and CMS integration.',
     price: 12500,
     sentDate: '2025-03-01',
+    deadline: '2025-04-15',
+    terms: 'Payment in 3 milestones: 30% upfront, 40% on design approval, 30% on delivery. Includes 2 revision rounds.',
     status: 'draft',
   },
   {
@@ -72,8 +80,11 @@ export const proposals: Proposal[] = [
     proposalId: 'PRO-002',
     client: 'Northlane',
     title: 'Brand Guidelines',
+    description: 'Development of comprehensive brand guidelines including logo usage, typography, color palette, and application examples.',
     price: 8200,
     sentDate: '2025-02-28',
+    deadline: '2025-03-28',
+    terms: 'Payment 50% upfront, 50% on delivery. Includes 1 revision round.',
     status: 'approval',
   },
   {
@@ -81,8 +92,11 @@ export const proposals: Proposal[] = [
     proposalId: 'PRO-003',
     client: 'Elevate Dental',
     title: 'SEO Audit',
+    description: 'Full SEO audit covering technical SEO, on-page optimization, content strategy, and competitor analysis with actionable recommendations.',
     price: 4800,
     sentDate: '2025-02-25',
+    deadline: '2025-04-01',
+    terms: 'Full payment on delivery. Report delivered as PDF + interactive dashboard.',
     status: 'approval',
   },
   {
@@ -90,8 +104,11 @@ export const proposals: Proposal[] = [
     proposalId: 'PRO-004',
     client: 'GlobalText',
     title: 'Translation Package',
+    description: 'Multi-language translation of marketing materials, website content, and product documentation into 5 target languages.',
     price: 6300,
     sentDate: '2025-03-03',
+    deadline: '2025-03-20',
+    terms: 'Payment per milestone per language. Includes proofreading and QA review.',
     status: 'draft',
   },
   {
@@ -99,9 +116,12 @@ export const proposals: Proposal[] = [
     proposalId: 'PRO-005',
     client: 'Atelier Forma',
     title: 'Interior Concept',
+    description: 'Concept development for boutique retail space including mood boards, material selection, and 3D visualization.',
     price: 15000,
     sentDate: '2025-02-20',
-    status: 'completed',
+    deadline: '2025-03-30',
+    terms: 'Payment in 2 milestones: 50% upfront, 50% on final concept approval.',
+    status: 'approved',
   },
 ];
 
