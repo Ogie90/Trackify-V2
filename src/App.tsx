@@ -7,6 +7,7 @@ import Landing from "./pages/Landing";
 import Index from "./pages/Index";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
+import CreateWorkspace from "./pages/CreateWorkspace";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
