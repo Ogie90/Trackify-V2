@@ -126,6 +126,7 @@ export const projects: Project[] = [
     fileCount: 36,
     lastUpdate: '3 days ago',
     team: [teamMembers[0], teamMembers[3], teamMembers[4]],
+    waitingReason: 'Client response overdue',
   },
   {
     id: '5',
