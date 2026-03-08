@@ -8,6 +8,8 @@ import Index from "./pages/Index";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import CreateWorkspace from "./pages/CreateWorkspace";
+import Onboarding from "./pages/Onboarding";
+import AddClient from "./pages/AddClient";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +26,8 @@ const App = () => (
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />
           <Route path="/create-workspace" element={<CreateWorkspace />} />
+          <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="/add-client" element={<AddClient />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
