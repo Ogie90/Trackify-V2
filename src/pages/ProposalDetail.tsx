@@ -5,7 +5,7 @@ import { StatusBadge } from '@/components/shared/StatusBadge';
 import { Card } from '@/components/ui/card';
 import { useProposal } from '@/hooks/use-data';
 import { proposalActivity } from '@/data/dummy-data';
-import { ArrowLeft, Send, Edit, ExternalLink, FolderKanban, Clock } from 'lucide-react';
+import { ArrowLeft, Send, Edit, ExternalLink, FolderKanban, Clock, Copy } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { PageSkeleton } from '@/components/shared/PageSkeleton';
 import { ErrorState } from '@/components/shared/ErrorState';
