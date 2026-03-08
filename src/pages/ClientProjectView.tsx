@@ -65,6 +65,20 @@ const ClientProjectView = () => {
               <StatusBadge status={project.stage} />
             </div>
             <p className="mt-1 text-sm text-muted-foreground">Due {project.dueDate}</p>
+            <div className="flex items-center gap-3 mt-3">
+              <Button variant="outline" size="sm" asChild>
+                <Link to={`/projects/${id}/client-files`}>
+                  <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
+                  View All Files
+                </Link>
+              </Button>
+              <Button variant="outline" size="sm" asChild>
+                <Link to={`/clients/1/actions`}>
+                  <Clock className="h-3.5 w-3.5 mr-1.5" />
+                  Pending Actions
+                </Link>
+              </Button>
+            </div>
           </div>
 
           {/* Progress Phases */}

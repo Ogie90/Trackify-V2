@@ -58,6 +58,8 @@ const App = () => (
           <Route path="/files" element={<FilesManager />} />
           <Route path="/waiting" element={<WaitingOnClient />} />
           <Route path="/activity" element={<Activity />} />
+          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/billing" element={<Billing />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
