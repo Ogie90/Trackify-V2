@@ -26,6 +26,7 @@ export interface Project {
   fileCount: number;
   lastUpdate: string;
   team: TeamMember[];
+  waitingReason?: string;
 }
 
 export const teamMembers: TeamMember[] = [
