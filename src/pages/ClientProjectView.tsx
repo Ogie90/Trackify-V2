@@ -105,6 +105,9 @@ const ClientProjectView = () => {
           </Card>
         </div>
       </main>
+      <footer className="border-t border-border py-6 text-center">
+        <p className="text-xs text-muted-foreground">This is a shared link — no account required.</p>
+      </footer>
     </div>
   );
 };

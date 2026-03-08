@@ -78,6 +78,12 @@ const ProjectDetail = () => {
             <Button variant="outline" onClick={() => { setNewStatus(project.stage); setStatusDialogOpen(true); }}>
               <RefreshCw className="mr-2 h-4 w-4" />Change Status
             </Button>
+            <Button variant="outline" onClick={handleCopyLink}>
+              <Copy className="mr-2 h-4 w-4" />Copy Client Link
+            </Button>
+            <Button variant="outline" asChild>
+              <a href={clientViewUrl} target="_blank" rel="noopener noreferrer"><ExternalLink className="mr-2 h-4 w-4" />Open Client View</a>
+            </Button>
           </div>
         </div>
 

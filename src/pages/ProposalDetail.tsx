@@ -61,13 +61,20 @@ const ProposalDetail = () => {
             {proposal.status === 'approval' && (
               <>
                 <Button variant="outline" onClick={handleSend}><Send className="mr-2 h-4 w-4" />Resend</Button>
+                <Button variant="outline" onClick={handleCopyLink}><Copy className="mr-2 h-4 w-4" />Copy Client Link</Button>
                 <Button variant="outline" asChild>
-                  <Link to={`/proposals/${proposal.id}/review`} target="_blank"><ExternalLink className="mr-2 h-4 w-4" />Client Link</Link>
+                  <a href={shareUrl} target="_blank" rel="noopener noreferrer"><ExternalLink className="mr-2 h-4 w-4" />Open Client View</a>
                 </Button>
               </>
             )}
             {proposal.status === 'approved' && (
-              <Button onClick={handleConvert}><FolderKanban className="mr-2 h-4 w-4" />Convert to Project</Button>
+              <>
+                <Button onClick={handleConvert}><FolderKanban className="mr-2 h-4 w-4" />Convert to Project</Button>
+                <Button variant="outline" onClick={handleCopyLink}><Copy className="mr-2 h-4 w-4" />Copy Client Link</Button>
+                <Button variant="outline" asChild>
+                  <a href={shareUrl} target="_blank" rel="noopener noreferrer"><ExternalLink className="mr-2 h-4 w-4" />Open Client View</a>
+                </Button>
+              </>
             )}
           </div>
         </div>
