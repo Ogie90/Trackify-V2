@@ -1,9 +1,9 @@
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { projects, type Status } from '@/data/dummy-data';
-import { Download, Clock, Check } from 'lucide-react';
+import { Download, Clock, Check, ExternalLink } from 'lucide-react';
 
 const phases: { status: Status; label: string }[] = [
   { status: 'draft', label: 'Planning' },
@@ -65,6 +65,20 @@ const ClientProjectView = () => {
               <StatusBadge status={project.stage} />
             </div>
             <p className="mt-1 text-sm text-muted-foreground">Due {project.dueDate}</p>
+            <div className="flex items-center gap-3 mt-3">
+              <Button variant="outline" size="sm" asChild>
+                <Link to={`/projects/${id}/client-files`}>
+                  <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
+                  View All Files
+                </Link>
+              </Button>
+              <Button variant="outline" size="sm" asChild>
+                <Link to={`/clients/1/actions`}>
+                  <Clock className="h-3.5 w-3.5 mr-1.5" />
+                  Pending Actions
+                </Link>
+              </Button>
+            </div>
           </div>
 
           {/* Progress Phases */}
