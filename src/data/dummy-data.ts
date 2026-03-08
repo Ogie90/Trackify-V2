@@ -105,6 +105,7 @@ export const projects: Project[] = [
     fileCount: 12,
     lastUpdate: '1 day ago',
     team: [teamMembers[1], teamMembers[3]],
+    waitingReason: 'Waiting for brand review',
   },
   {
     id: '3',
