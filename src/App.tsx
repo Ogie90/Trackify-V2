@@ -10,6 +10,10 @@ import Login from "./pages/Login";
 import CreateWorkspace from "./pages/CreateWorkspace";
 import Onboarding from "./pages/Onboarding";
 import AddClient from "./pages/AddClient";
+import Clients from "./pages/Clients";
+import ClientDetail from "./pages/ClientDetail";
+import Proposals from "./pages/Proposals";
+import CreateProposal from "./pages/CreateProposal";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
