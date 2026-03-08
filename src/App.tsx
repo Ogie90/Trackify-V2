@@ -26,6 +26,8 @@ import ClientFilesView from "./pages/ClientFilesView";
 import ClientPendingActions from "./pages/ClientPendingActions";
 import Notifications from "./pages/Notifications";
 import Billing from "./pages/Billing";
+import Settings from "./pages/Settings";
+import TeamMembers from "./pages/TeamMembers";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
