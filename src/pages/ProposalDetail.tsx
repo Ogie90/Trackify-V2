@@ -19,6 +19,13 @@ const ProposalDetail = () => {
   if (error) return <AppShell><ErrorState onRetry={() => refetch()} /></AppShell>;
   if (!proposal) return <AppShell><div className="py-20 text-center text-muted-foreground">Proposal not found.</div></AppShell>;
 
+  const shareUrl = `${window.location.origin}/proposals/${id}/review`;
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(shareUrl);
+    toast({ title: 'Client review link copied to clipboard' });
+  };
+
   const handleSend = () => {
     toast({ title: 'Proposal sent', description: `"${proposal.title}" has been sent to ${proposal.client}.` });
   };
