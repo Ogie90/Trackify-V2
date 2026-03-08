@@ -48,6 +48,10 @@ const App = () => (
           <Route path="/proposals/:id/review" element={<ClientProposalView />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="/projects/:id/client-view" element={<ClientProjectView />} />
+          <Route path="/files" element={<FilesManager />} />
+          <Route path="/waiting" element={<WaitingOnClient />} />
+          <Route path="/activity" element={<Activity />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
