@@ -1,9 +1,9 @@
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { projects, type Status } from '@/data/dummy-data';
-import { Download, Clock, Check } from 'lucide-react';
+import { Download, Clock, Check, ExternalLink } from 'lucide-react';
 
 const phases: { status: Status; label: string }[] = [
   { status: 'draft', label: 'Planning' },
