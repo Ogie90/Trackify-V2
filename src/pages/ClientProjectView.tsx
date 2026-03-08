@@ -41,7 +41,7 @@ const ClientProjectView = () => {
       <main className="mx-auto max-w-3xl px-6 py-10">
         <div className="space-y-8">
           <div>
-            <p className="text-sm text-muted-foreground mb-1">Your Project</p>
+            <p className="text-sm text-muted-foreground mb-1">Shared Project Update</p>
             <div className="flex items-center gap-3">
               <h1 className="text-3xl font-bold text-foreground">{project.title}</h1>
               <StatusBadge status={project.stage} />
@@ -49,7 +49,6 @@ const ClientProjectView = () => {
             <p className="mt-1 text-sm text-muted-foreground">Due {project.dueDate}</p>
             <div className="flex items-center gap-3 mt-3">
               <Button variant="outline" size="sm" asChild><Link to={`/projects/${id}/client-files`}><ExternalLink className="h-3.5 w-3.5 mr-1.5" />View All Files</Link></Button>
-              <Button variant="outline" size="sm" asChild><Link to={`/clients/1/actions`}><Clock className="h-3.5 w-3.5 mr-1.5" />Pending Actions</Link></Button>
             </div>
           </div>
 
@@ -106,6 +105,9 @@ const ClientProjectView = () => {
           </Card>
         </div>
       </main>
+      <footer className="border-t border-border py-6 text-center">
+        <p className="text-xs text-muted-foreground">This is a shared link — no account required.</p>
+      </footer>
     </div>
   );
 };

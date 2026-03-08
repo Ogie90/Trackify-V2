@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { useProposal } from '@/hooks/use-data';
 import { Check, MessageSquare } from 'lucide-react';
+import { StatusBadge } from '@/components/shared/StatusBadge';
 import { useToast } from '@/hooks/use-toast';
 import { PageSkeleton } from '@/components/shared/PageSkeleton';
 
@@ -41,8 +42,11 @@ const ClientProposalView = () => {
       <main className="mx-auto max-w-3xl px-6 py-10">
         <div className="space-y-8">
           <div>
-            <p className="text-sm text-muted-foreground mb-1">Proposal from Trackify</p>
-            <h1 className="text-3xl font-bold text-foreground">{proposal.title}</h1>
+            <p className="text-sm text-muted-foreground mb-1">Shared Proposal</p>
+            <div className="flex items-center gap-3">
+              <h1 className="text-3xl font-bold text-foreground">{proposal.title}</h1>
+              <StatusBadge status={proposal.status} />
+            </div>
             <p className="mt-1 text-sm text-muted-foreground">{proposal.proposalId}</p>
           </div>
           <Card className="p-6"><h2 className="text-sm font-semibold text-foreground mb-2">Project Description</h2><p className="text-sm text-muted-foreground leading-relaxed">{proposal.description}</p></Card>
@@ -60,6 +64,9 @@ const ClientProposalView = () => {
           </div>
         </div>
       </main>
+      <footer className="border-t border-border py-6 text-center">
+        <p className="text-xs text-muted-foreground">This is a shared link — no account required.</p>
+      </footer>
     </div>
   );
 };

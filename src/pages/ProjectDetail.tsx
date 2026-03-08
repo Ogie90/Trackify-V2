@@ -13,7 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useProject, useProposals } from '@/hooks/use-data';
 import { projectFiles, projectActivity } from '@/data/dummy-data';
 import type { Status } from '@/types';
-import { ArrowLeft, FileText, Upload, Clock, RefreshCw, Calendar, Files, Activity } from 'lucide-react';
+import { ArrowLeft, FileText, Upload, Clock, RefreshCw, Calendar, Files, Activity, Copy, ExternalLink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { PageSkeleton } from '@/components/shared/PageSkeleton';
 import { ErrorState } from '@/components/shared/ErrorState';
@@ -38,6 +38,12 @@ const ProjectDetail = () => {
   if (!project) return <AppShell><div className="py-20 text-center text-muted-foreground">Project not found.</div></AppShell>;
 
   const linkedProposal = (proposals ?? []).find((p) => p.id === project.proposalId);
+  const clientViewUrl = `${window.location.origin}/projects/${id}/client-view`;
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(clientViewUrl);
+    toast({ title: 'Client project link copied to clipboard' });
+  };
 
   const handleStatusChange = () => {
     toast({
@@ -71,6 +77,12 @@ const ProjectDetail = () => {
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => { setNewStatus(project.stage); setStatusDialogOpen(true); }}>
               <RefreshCw className="mr-2 h-4 w-4" />Change Status
+            </Button>
+            <Button variant="outline" onClick={handleCopyLink}>
+              <Copy className="mr-2 h-4 w-4" />Copy Client Link
+            </Button>
+            <Button variant="outline" asChild>
+              <a href={clientViewUrl} target="_blank" rel="noopener noreferrer"><ExternalLink className="mr-2 h-4 w-4" />Open Client View</a>
             </Button>
           </div>
         </div>

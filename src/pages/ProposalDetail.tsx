@@ -5,7 +5,7 @@ import { StatusBadge } from '@/components/shared/StatusBadge';
 import { Card } from '@/components/ui/card';
 import { useProposal } from '@/hooks/use-data';
 import { proposalActivity } from '@/data/dummy-data';
-import { ArrowLeft, Send, Edit, ExternalLink, FolderKanban, Clock } from 'lucide-react';
+import { ArrowLeft, Send, Edit, ExternalLink, FolderKanban, Clock, Copy } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { PageSkeleton } from '@/components/shared/PageSkeleton';
 import { ErrorState } from '@/components/shared/ErrorState';
@@ -18,6 +18,13 @@ const ProposalDetail = () => {
   if (isLoading) return <AppShell><PageSkeleton /></AppShell>;
   if (error) return <AppShell><ErrorState onRetry={() => refetch()} /></AppShell>;
   if (!proposal) return <AppShell><div className="py-20 text-center text-muted-foreground">Proposal not found.</div></AppShell>;
+
+  const shareUrl = `${window.location.origin}/proposals/${id}/review`;
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(shareUrl);
+    toast({ title: 'Client review link copied to clipboard' });
+  };
 
   const handleSend = () => {
     toast({ title: 'Proposal sent', description: `"${proposal.title}" has been sent to ${proposal.client}.` });
@@ -54,13 +61,20 @@ const ProposalDetail = () => {
             {proposal.status === 'approval' && (
               <>
                 <Button variant="outline" onClick={handleSend}><Send className="mr-2 h-4 w-4" />Resend</Button>
+                <Button variant="outline" onClick={handleCopyLink}><Copy className="mr-2 h-4 w-4" />Copy Client Link</Button>
                 <Button variant="outline" asChild>
-                  <Link to={`/proposals/${proposal.id}/review`} target="_blank"><ExternalLink className="mr-2 h-4 w-4" />Client Link</Link>
+                  <a href={shareUrl} target="_blank" rel="noopener noreferrer"><ExternalLink className="mr-2 h-4 w-4" />Open Client View</a>
                 </Button>
               </>
             )}
             {proposal.status === 'approved' && (
-              <Button onClick={handleConvert}><FolderKanban className="mr-2 h-4 w-4" />Convert to Project</Button>
+              <>
+                <Button onClick={handleConvert}><FolderKanban className="mr-2 h-4 w-4" />Convert to Project</Button>
+                <Button variant="outline" onClick={handleCopyLink}><Copy className="mr-2 h-4 w-4" />Copy Client Link</Button>
+                <Button variant="outline" asChild>
+                  <a href={shareUrl} target="_blank" rel="noopener noreferrer"><ExternalLink className="mr-2 h-4 w-4" />Open Client View</a>
+                </Button>
+              </>
             )}
           </div>
         </div>
