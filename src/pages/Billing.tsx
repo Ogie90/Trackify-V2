@@ -38,7 +38,7 @@ const Billing = () => {
   const { toast } = useToast();
 
   const handleUpgrade = () => {
-    toast({ title: 'Upgrade requested', description: 'Payment integration coming soon. You'll be notified when it's ready!' });
+    toast({ title: 'Upgrade requested', description: 'Payment integration coming soon. You will be notified when it is ready!' });
     setUpgradeOpen(false);
   };
 
