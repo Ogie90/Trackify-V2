@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Users, FileText, FolderKanban, Files,
-  Clock, Bell, CreditCard, Settings, HelpCircle, UserPlus, Activity,
+  Clock, Bell, CreditCard, Settings, HelpCircle, UserPlus, Activity, LogOut,
 } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -9,6 +9,7 @@ import {
   SidebarGroupContent, SidebarGroupLabel, SidebarMenu,
   SidebarMenuButton, SidebarMenuItem, SidebarHeader, useSidebar,
 } from '@/components/ui/sidebar';
+import { useAuth } from '@/contexts/AuthContext';
 
 const mainNav = [
   { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
@@ -31,9 +32,23 @@ const bottomNav = [
   { title: 'Invite Team', url: '/invite', icon: UserPlus },
 ];
 
+function getInitials(name?: string): string {
+  if (!name) return '??';
+  return name
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase()
+    .slice(0, 2);
+}
+
 export function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === 'collapsed';
+  const { user, signOut } = useAuth();
+
+  const displayName = user?.name ?? 'User';
+  const initials = getInitials(user?.name);
 
   return (
     <Sidebar collapsible="icon" className="border-r-0">
@@ -114,13 +129,24 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <div className="flex items-center gap-2.5 rounded-md px-2 py-1.5">
               <Avatar className="h-7 w-7">
-                <AvatarFallback className="bg-violet-500 text-[10px] font-medium text-white">SC</AvatarFallback>
+                <AvatarFallback className="bg-violet-500 text-[10px] font-medium text-white">
+                  {initials}
+                </AvatarFallback>
               </Avatar>
               {!collapsed && (
-                <div className="flex flex-col">
-                  <span className="text-xs font-medium text-foreground">Sarah Chen</span>
-                  <span className="text-[10px] text-muted-foreground">Admin</span>
+                <div className="flex flex-1 flex-col">
+                  <span className="text-xs font-medium text-foreground">{displayName}</span>
+                  <span className="text-[10px] text-muted-foreground">{user?.email ?? ''}</span>
                 </div>
+              )}
+              {!collapsed && (
+                <button
+                  onClick={signOut}
+                  className="rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
+                  title="Sign out"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                </button>
               )}
             </div>
           </SidebarMenuItem>
