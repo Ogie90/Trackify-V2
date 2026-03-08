@@ -13,7 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useProject, useProposals } from '@/hooks/use-data';
 import { projectFiles, projectActivity } from '@/data/dummy-data';
 import type { Status } from '@/types';
-import { ArrowLeft, FileText, Upload, Clock, RefreshCw, Calendar, Files, Activity } from 'lucide-react';
+import { ArrowLeft, FileText, Upload, Clock, RefreshCw, Calendar, Files, Activity, Copy, ExternalLink } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { PageSkeleton } from '@/components/shared/PageSkeleton';
 import { ErrorState } from '@/components/shared/ErrorState';
