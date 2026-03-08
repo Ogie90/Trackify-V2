@@ -3,7 +3,8 @@ import { AppShell } from '@/components/layout/AppShell';
 import { Card } from '@/components/ui/card';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { proposals, projects } from '@/data/dummy-data';
-import { FileText, FolderKanban, Clock, AlertTriangle } from 'lucide-react';
+import { FileText, FolderKanban, Clock, AlertTriangle, CheckCircle } from 'lucide-react';
+import { EmptyState } from '@/components/shared/EmptyState';
 
 const WaitingOnClient = () => {
   const waitingProposals = proposals.filter((p) => p.status === 'approval');
@@ -26,6 +27,14 @@ const WaitingOnClient = () => {
           </p>
         </div>
 
+        {waitingProposals.length === 0 && waitingProjects.length === 0 ? (
+          <EmptyState
+            icon={CheckCircle}
+            title="All caught up"
+            description="No items are waiting on client action right now."
+          />
+        ) : (
+        <>
         {/* Proposals awaiting approval */}
         <section className="space-y-3">
           <div className="flex items-center gap-2">
@@ -93,6 +102,8 @@ const WaitingOnClient = () => {
             </div>
           )}
         </section>
+        </>
+        )}
       </div>
     </AppShell>
   );

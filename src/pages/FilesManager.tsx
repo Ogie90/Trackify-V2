@@ -4,7 +4,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { projects, teamMembers } from '@/data/dummy-data';
-import { Search, Upload, Download, Trash2 } from 'lucide-react';
+import { Search, Upload, Download, Trash2, Files } from 'lucide-react';
+import { EmptyState } from '@/components/shared/EmptyState';
 import { useToast } from '@/hooks/use-toast';
 
 interface FileItem {
@@ -106,7 +107,13 @@ const FilesManager = () => {
             </tbody>
           </table>
           {filtered.length === 0 && (
-            <div className="py-12 text-center text-sm text-muted-foreground">No files match your search.</div>
+            <EmptyState
+              icon={Files}
+              title="No files yet"
+              description="Upload your first file to get started."
+              actionLabel="Upload File"
+              onAction={() => toast({ title: 'Upload', description: 'File upload is presentational only.' })}
+            />
           )}
         </div>
       </div>

@@ -5,7 +5,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { proposals, type Status } from '@/data/dummy-data';
-import { Search, Plus } from 'lucide-react';
+import { Search, Plus, FileText } from 'lucide-react';
+import { EmptyState } from '@/components/shared/EmptyState';
 
 const statusFilters: { value: Status | 'all'; label: string }[] = [
   { value: 'all', label: 'All' },
@@ -86,7 +87,13 @@ const Proposals = () => {
             </tbody>
           </table>
           {filtered.length === 0 && (
-            <div className="py-12 text-center text-sm text-muted-foreground">No proposals match your filters.</div>
+            <EmptyState
+              icon={FileText}
+              title="No proposals yet"
+              description="Create your first proposal to start tracking."
+              actionLabel="New Proposal"
+              actionTo="/proposals/new"
+            />
           )}
         </div>
       </div>

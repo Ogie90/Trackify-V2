@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { FileText, Clock, Upload, AlertCircle, Check } from 'lucide-react';
+import { FileText, Clock, Upload, AlertCircle, Check, Bell } from 'lucide-react';
+import { EmptyState } from '@/components/shared/EmptyState';
 import { cn } from '@/lib/utils';
 
 type NotificationType = 'proposal_approved' | 'proposal_needs_review' | 'project_waiting' | 'file_uploaded' | 'client_overdue';
@@ -114,6 +115,12 @@ const Notifications = () => {
             </Button>
           )}
         </div>
+
+        {notifications.length === 0 || notifications.every((n) => n.read) ? (
+          notifications.length === 0 ? (
+            <EmptyState icon={Bell} title="No notifications" description="You're all caught up — nothing to see here." />
+          ) : null
+        ) : null}
 
         <Card className="divide-y divide-border">
           {notifications.map((notification) => {

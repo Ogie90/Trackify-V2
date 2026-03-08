@@ -5,8 +5,9 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { clients, type CollaborationStatus } from '@/data/dummy-data';
-import { Search, Plus, Building2, Mail } from 'lucide-react';
+import { Search, Plus, Building2, Mail, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { EmptyState } from '@/components/shared/EmptyState';
 
 const statusStyle: Record<CollaborationStatus, { label: string; className: string }> = {
   active: { label: 'Active', className: 'bg-emerald-500/15 text-emerald-600 border-emerald-500/20' },
@@ -91,7 +92,13 @@ const Clients = () => {
         </div>
 
         {filtered.length === 0 && (
-          <div className="py-12 text-center text-sm text-muted-foreground">No clients match your search.</div>
+          <EmptyState
+            icon={Users}
+            title="No clients yet"
+            description="Add your first client to get started."
+            actionLabel="Add Client"
+            actionTo="/add-client"
+          />
         )}
       </div>
     </AppShell>
