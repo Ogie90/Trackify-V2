@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -12,6 +12,7 @@ const benefits = [
 ];
 
 const Signup = () => {
+  const navigate = useNavigate();
   return (
     <div className="flex min-h-screen">
       {/* Left — Form */}
@@ -27,7 +28,7 @@ const Signup = () => {
           <h1 className="mt-8 text-2xl font-bold text-foreground">Create your account</h1>
           <p className="mt-1 text-sm text-muted-foreground">Start managing client work in minutes.</p>
 
-          <form className="mt-8 space-y-4" onSubmit={(e) => e.preventDefault()}>
+          <form className="mt-8 space-y-4" onSubmit={(e) => { e.preventDefault(); navigate('/create-workspace'); }}>
             <div className="space-y-1.5">
               <Label htmlFor="name">Full name</Label>
               <Input id="name" placeholder="Jane Smith" />
