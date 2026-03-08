@@ -4,7 +4,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { projects, teamMembers } from '@/data/dummy-data';
-import { Search, Upload, Download, Trash2 } from 'lucide-react';
+import { Search, Upload, Download, Trash2, Files } from 'lucide-react';
+import { EmptyState } from '@/components/shared/EmptyState';
 import { useToast } from '@/hooks/use-toast';
 
 interface FileItem {
