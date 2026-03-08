@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Separator } from '@/components/ui/separator';
 import { clients } from '@/data/dummy-data';
 import { Eye, Save, Send } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 const CreateProposal = () => {
   const navigate = useNavigate();
