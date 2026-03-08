@@ -41,7 +41,7 @@ const ClientProjectView = () => {
       <main className="mx-auto max-w-3xl px-6 py-10">
         <div className="space-y-8">
           <div>
-            <p className="text-sm text-muted-foreground mb-1">Your Project</p>
+            <p className="text-sm text-muted-foreground mb-1">Shared Project Update</p>
             <div className="flex items-center gap-3">
               <h1 className="text-3xl font-bold text-foreground">{project.title}</h1>
               <StatusBadge status={project.stage} />
