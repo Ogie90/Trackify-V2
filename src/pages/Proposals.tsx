@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -10,13 +10,14 @@ import { Search, Plus } from 'lucide-react';
 const statusFilters: { value: Status | 'all'; label: string }[] = [
   { value: 'all', label: 'All' },
   { value: 'draft', label: 'Draft' },
-  { value: 'approval', label: 'Sent' },
-  { value: 'completed', label: 'Approved' },
+  { value: 'approval', label: 'Awaiting Approval' },
+  { value: 'approved', label: 'Approved' },
 ];
 
 const Proposals = () => {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<Status | 'all'>('all');
+  const navigate = useNavigate();
 
   const filtered = proposals.filter((p) => {
     const matchSearch = p.title.toLowerCase().includes(search.toLowerCase()) || p.client.toLowerCase().includes(search.toLowerCase());
@@ -67,7 +68,11 @@ const Proposals = () => {
             </thead>
             <tbody>
               {filtered.map((p) => (
-                <tr key={p.id} className="border-b border-border last:border-0 transition-colors hover:bg-accent/50">
+                <tr
+                  key={p.id}
+                  className="border-b border-border last:border-0 transition-colors hover:bg-accent/50 cursor-pointer"
+                  onClick={() => navigate(`/proposals/${p.id}`)}
+                >
                   <td className="px-4 py-3">
                     <p className="text-sm font-medium text-foreground">{p.title}</p>
                     <p className="text-xs text-muted-foreground">{p.proposalId}</p>

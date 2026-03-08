@@ -63,6 +63,7 @@ export default {
         status: {
           draft: "hsl(var(--status-draft))",
           approval: "hsl(var(--status-approval))",
+          approved: "hsl(var(--status-approved))",
           progress: "hsl(var(--status-progress))",
           waiting: "hsl(var(--status-waiting))",
           completed: "hsl(var(--status-completed))",

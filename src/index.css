@@ -50,6 +50,7 @@
     --status-approval: 33 100% 50%;
     --status-progress: 262 52% 47%;
     --status-waiting: 0 72% 51%;
+    --status-approved: 142 76% 36%;
     --status-completed: 152 69% 31%;
 
     font-family: 'Inter', sans-serif;
