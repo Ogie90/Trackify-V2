@@ -7,27 +7,71 @@ import { useAnalytics } from '@/hooks/use-data';
 
 function ProposalPipeline({ data }: { data: { draft: number; approval: number; approved: number } }) {
   const total = data.draft + data.approval + data.approved;
+
   const segments = [
-    { value: data.draft, color: 'hsl(var(--status-draft))', label: 'Draft' },
-    { value: data.approval, color: 'hsl(var(--status-approval))', label: 'Awaiting' },
-    { value: data.approved, color: 'hsl(var(--status-completed))', label: 'Approved' },
+    { value: data.draft, hsl: 'var(--status-draft)', label: 'Draft' },
+    { value: data.approval, hsl: 'var(--status-approval)', label: 'Awaiting' },
+    { value: data.approved, hsl: 'var(--status-completed)', label: 'Approved' },
   ];
+
+  // Generate micro-varied slices for each segment
+  const sliceCount = 28;
+  const slices: { color: string; opacity: number; flex: number }[] = [];
+
+  segments.forEach((seg) => {
+    const segSlices = Math.max(1, Math.round((seg.value / total) * sliceCount));
+    for (let i = 0; i < segSlices; i++) {
+      // Subtle opacity variation per slice for a living feel
+      const base = 0.55;
+      const variance = 0.4;
+      const wave = Math.sin((i / segSlices) * Math.PI); // parabolic peak in middle
+      const jitter = (Math.random() - 0.5) * 0.1;
+      const opacity = Math.min(1, Math.max(0.3, base + variance * wave + jitter));
+      slices.push({
+        color: `hsl(${seg.hsl})`,
+        opacity,
+        flex: seg.value / total / segSlices,
+      });
+    }
+  });
 
   return (
     <MetricCard title="Proposal Pipeline" subtitle={`${total} total proposals`} value={total}>
-      <div className="mb-4 h-3 flex overflow-hidden rounded-full">
-        {segments.map((seg) => (
-          <div key={seg.label} className="transition-all duration-300" style={{ width: `${(seg.value / total) * 100}%`, backgroundColor: seg.color }} />
-        ))}
+      {/* Distribution band */}
+      <div className="mb-5 rounded-xl bg-muted/40 p-1.5">
+        <div className="flex h-9 items-stretch gap-[2px] overflow-hidden rounded-lg">
+          {slices.map((slice, i) => (
+            <div
+              key={i}
+              className="rounded-[3px] transition-all duration-500"
+              style={{
+                flex: slice.flex,
+                backgroundColor: slice.color,
+                opacity: slice.opacity,
+              }}
+            />
+          ))}
+        </div>
       </div>
-      <div className="flex gap-5">
-        {segments.map((seg) => (
-          <div key={seg.label} className="flex items-center gap-1.5">
-            <div className="h-2 w-2 rounded-full" style={{ backgroundColor: seg.color }} />
-            <span className="text-xs text-muted-foreground">{seg.label}</span>
-            <span className="text-xs font-semibold text-foreground">{seg.value}</span>
-          </div>
-        ))}
+
+      {/* Legend */}
+      <div className="flex items-center justify-between">
+        {segments.map((seg) => {
+          const pct = Math.round((seg.value / total) * 100);
+          return (
+            <div key={seg.label} className="flex items-center gap-2">
+              <div
+                className="h-2.5 w-2.5 rounded-[3px]"
+                style={{ backgroundColor: `hsl(${seg.hsl})` }}
+              />
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-[11px] font-medium text-muted-foreground">{seg.label}</span>
+                <span className="text-xs font-bold text-foreground">{seg.value}</span>
+                <span className="text-[10px] text-muted-foreground/60">{pct}%</span>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </MetricCard>
   );
