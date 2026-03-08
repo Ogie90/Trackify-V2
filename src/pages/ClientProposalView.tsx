@@ -42,8 +42,11 @@ const ClientProposalView = () => {
       <main className="mx-auto max-w-3xl px-6 py-10">
         <div className="space-y-8">
           <div>
-            <p className="text-sm text-muted-foreground mb-1">Proposal from Trackify</p>
-            <h1 className="text-3xl font-bold text-foreground">{proposal.title}</h1>
+            <p className="text-sm text-muted-foreground mb-1">Shared Proposal</p>
+            <div className="flex items-center gap-3">
+              <h1 className="text-3xl font-bold text-foreground">{proposal.title}</h1>
+              <StatusBadge status={proposal.status} />
+            </div>
             <p className="mt-1 text-sm text-muted-foreground">{proposal.proposalId}</p>
           </div>
           <Card className="p-6"><h2 className="text-sm font-semibold text-foreground mb-2">Project Description</h2><p className="text-sm text-muted-foreground leading-relaxed">{proposal.description}</p></Card>
