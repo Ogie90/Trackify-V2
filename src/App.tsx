@@ -18,6 +18,10 @@ import ClientProposalView from "./pages/ClientProposalView";
 import CreateProposal from "./pages/CreateProposal";
 import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
+import FilesManager from "./pages/FilesManager";
+import WaitingOnClient from "./pages/WaitingOnClient";
+import Activity from "./pages/Activity";
+import ClientProjectView from "./pages/ClientProjectView";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -44,6 +48,10 @@ const App = () => (
           <Route path="/proposals/:id/review" element={<ClientProposalView />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="/projects/:id/client-view" element={<ClientProjectView />} />
+          <Route path="/files" element={<FilesManager />} />
+          <Route path="/waiting" element={<WaitingOnClient />} />
+          <Route path="/activity" element={<Activity />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

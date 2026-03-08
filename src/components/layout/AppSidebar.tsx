@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Users, FileText, FolderKanban, Files,
-  Clock, Bell, CreditCard, Settings, HelpCircle, UserPlus,
+  Clock, Bell, CreditCard, Settings, HelpCircle, UserPlus, Activity,
 } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -17,6 +17,7 @@ const mainNav = [
   { title: 'Projects', url: '/projects', icon: FolderKanban },
   { title: 'Files', url: '/files', icon: Files },
   { title: 'Waiting on Client', url: '/waiting', icon: Clock },
+  { title: 'Activity', url: '/activity', icon: Activity },
 ];
 
 const secondaryNav = [
