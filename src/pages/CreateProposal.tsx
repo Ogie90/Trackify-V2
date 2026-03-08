@@ -77,10 +77,10 @@ const CreateProposal = () => {
               <Button type="button" variant="outline" className="gap-1.5" onClick={() => setPreview(true)}>
                 <Eye className="h-4 w-4" />Preview
               </Button>
-              <Button type="button" variant="secondary" className="gap-1.5" onClick={() => navigate('/proposals')}>
+              <Button type="button" variant="secondary" className="gap-1.5" onClick={() => { toast({ title: 'Proposal saved as draft' }); navigate('/proposals'); }}>
                 <Save className="h-4 w-4" />Save Draft
               </Button>
-              <Button type="button" className="gap-1.5" onClick={() => navigate('/proposals')}>
+              <Button type="button" className="gap-1.5" onClick={() => { toast({ title: 'Proposal sent successfully', description: 'Your client will receive it shortly.' }); navigate('/proposals'); }}>
                 <Send className="h-4 w-4" />Send Proposal
               </Button>
             </div>
