@@ -10,6 +10,10 @@ import Login from "./pages/Login";
 import CreateWorkspace from "./pages/CreateWorkspace";
 import Onboarding from "./pages/Onboarding";
 import AddClient from "./pages/AddClient";
+import Clients from "./pages/Clients";
+import ClientDetail from "./pages/ClientDetail";
+import Proposals from "./pages/Proposals";
+import CreateProposal from "./pages/CreateProposal";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +32,10 @@ const App = () => (
           <Route path="/create-workspace" element={<CreateWorkspace />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/add-client" element={<AddClient />} />
+          <Route path="/clients" element={<Clients />} />
+          <Route path="/clients/:id" element={<ClientDetail />} />
+          <Route path="/proposals" element={<Proposals />} />
+          <Route path="/proposals/new" element={<CreateProposal />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
