@@ -1,4 +1,16 @@
 export type Status = 'draft' | 'approval' | 'progress' | 'waiting' | 'completed';
+export type CollaborationStatus = 'active' | 'paused' | 'completed';
+
+export interface Client {
+  id: string;
+  company: string;
+  contactName: string;
+  email: string;
+  status: CollaborationStatus;
+  activeProposals: number;
+  activeProjects: number;
+  notes?: string;
+}
 
 export interface TeamMember {
   id: string;
@@ -28,6 +40,14 @@ export interface Project {
   team: TeamMember[];
   waitingReason?: string;
 }
+
+export const clients: Client[] = [
+  { id: '1', company: 'Bloom Studio', contactName: 'Lisa Park', email: 'lisa@bloomstudio.com', status: 'active', activeProposals: 1, activeProjects: 1, notes: 'Long-term retainer client, prefer Slack for comms.' },
+  { id: '2', company: 'Northlane', contactName: 'David Keller', email: 'david@northlane.io', status: 'active', activeProposals: 1, activeProjects: 1, notes: 'Branding project in review phase.' },
+  { id: '3', company: 'Elevate Dental', contactName: 'Maria Santos', email: 'maria@elevatedental.com', status: 'active', activeProposals: 1, activeProjects: 1 },
+  { id: '4', company: 'GlobalText', contactName: 'Thomas Braun', email: 'thomas@globaltext.de', status: 'paused', activeProposals: 1, activeProjects: 1, notes: 'Client response overdue — follow up next week.' },
+  { id: '5', company: 'Atelier Forma', contactName: 'Yuki Tanaka', email: 'yuki@atelierforma.jp', status: 'completed', activeProposals: 0, activeProjects: 0, notes: 'Project delivered. Great collaboration.' },
+];
 
 export const teamMembers: TeamMember[] = [
   { id: '1', name: 'Sarah Chen', initials: 'SC', color: 'bg-violet-500' },

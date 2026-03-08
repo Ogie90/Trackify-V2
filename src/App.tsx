@@ -32,6 +32,10 @@ const App = () => (
           <Route path="/create-workspace" element={<CreateWorkspace />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/add-client" element={<AddClient />} />
+          <Route path="/clients" element={<Clients />} />
+          <Route path="/clients/:id" element={<ClientDetail />} />
+          <Route path="/proposals" element={<Proposals />} />
+          <Route path="/proposals/new" element={<CreateProposal />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

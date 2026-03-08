@@ -1,0 +1,92 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { AppShell } from '@/components/layout/AppShell';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { StatusBadge } from '@/components/shared/StatusBadge';
+import { proposals, type Status } from '@/data/dummy-data';
+import { Search, Plus } from 'lucide-react';
+
+const statusFilters: { value: Status | 'all'; label: string }[] = [
+  { value: 'all', label: 'All' },
+  { value: 'draft', label: 'Draft' },
+  { value: 'approval', label: 'Sent' },
+  { value: 'completed', label: 'Approved' },
+];
+
+const Proposals = () => {
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState<Status | 'all'>('all');
+
+  const filtered = proposals.filter((p) => {
+    const matchSearch = p.title.toLowerCase().includes(search.toLowerCase()) || p.client.toLowerCase().includes(search.toLowerCase());
+    const matchFilter = filter === 'all' || p.status === filter;
+    return matchSearch && matchFilter;
+  });
+
+  return (
+    <AppShell>
+      <div className="space-y-6">
+        {/* Header */}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-foreground">Proposals</h1>
+            <p className="text-sm text-muted-foreground">{proposals.length} total proposals</p>
+          </div>
+          <Button asChild>
+            <Link to="/proposals/new"><Plus className="mr-2 h-4 w-4" />New Proposal</Link>
+          </Button>
+        </div>
+
+        {/* Search & Filters */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input placeholder="Search proposals…" className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} />
+          </div>
+          <div className="flex gap-1.5">
+            {statusFilters.map((s) => (
+              <Button key={s.value} size="sm" variant={filter === s.value ? 'default' : 'outline'} onClick={() => setFilter(s.value)} className="text-xs">
+                {s.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {/* Table */}
+        <div className="overflow-hidden rounded-xl border border-border">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b border-border bg-muted/50">
+                <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">Proposal</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">Client</th>
+                <th className="hidden px-4 py-3 text-left text-xs font-medium text-muted-foreground md:table-cell">Price</th>
+                <th className="hidden px-4 py-3 text-left text-xs font-medium text-muted-foreground sm:table-cell">Sent</th>
+                <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((p) => (
+                <tr key={p.id} className="border-b border-border last:border-0 transition-colors hover:bg-accent/50">
+                  <td className="px-4 py-3">
+                    <p className="text-sm font-medium text-foreground">{p.title}</p>
+                    <p className="text-xs text-muted-foreground">{p.proposalId}</p>
+                  </td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{p.client}</td>
+                  <td className="hidden px-4 py-3 text-sm font-medium text-foreground md:table-cell">${p.price.toLocaleString()}</td>
+                  <td className="hidden px-4 py-3 text-sm text-muted-foreground sm:table-cell">{p.sentDate}</td>
+                  <td className="px-4 py-3"><StatusBadge status={p.status} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {filtered.length === 0 && (
+            <div className="py-12 text-center text-sm text-muted-foreground">No proposals match your filters.</div>
+          )}
+        </div>
+      </div>
+    </AppShell>
+  );
+};
+
+export default Proposals;
