@@ -18,6 +18,10 @@ import ClientProposalView from "./pages/ClientProposalView";
 import CreateProposal from "./pages/CreateProposal";
 import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
+import FilesManager from "./pages/FilesManager";
+import WaitingOnClient from "./pages/WaitingOnClient";
+import Activity from "./pages/Activity";
+import ClientProjectView from "./pages/ClientProjectView";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
