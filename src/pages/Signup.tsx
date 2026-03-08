@@ -12,6 +12,7 @@ const benefits = [
 ];
 
 const Signup = () => {
+  const navigate = useNavigate();
   return (
     <div className="flex min-h-screen">
       {/* Left — Form */}
