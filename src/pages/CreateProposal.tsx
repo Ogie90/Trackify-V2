@@ -13,6 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const CreateProposal = () => {
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [preview, setPreview] = useState(false);
   const [form, setForm] = useState({ client: '', title: '', description: '', price: '', deadline: '', terms: '' });
 
