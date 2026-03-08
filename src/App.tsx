@@ -8,6 +8,8 @@ import Index from "./pages/Index";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import CreateWorkspace from "./pages/CreateWorkspace";
+import Onboarding from "./pages/Onboarding";
+import AddClient from "./pages/AddClient";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
