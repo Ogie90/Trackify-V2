@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/sidebar';
 
 const mainNav = [
-  { title: 'Dashboard', url: '/', icon: LayoutDashboard },
+  { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
   { title: 'Clients', url: '/clients', icon: Users },
   { title: 'Proposals', url: '/proposals', icon: FileText },
   { title: 'Projects', url: '/projects', icon: FolderKanban },
