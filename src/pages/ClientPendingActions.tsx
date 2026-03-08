@@ -55,7 +55,7 @@ const ClientPendingActions = () => {
                     <div>
                       <p className="text-sm font-medium text-foreground">{proposal.title}</p>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        {proposal.value} · Sent {proposal.sentDate || 'recently'}
+                        ${proposal.price} · Sent {proposal.sentDate || 'recently'}
                       </p>
                     </div>
                     <Button size="sm" variant="default" asChild>
