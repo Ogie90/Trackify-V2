@@ -1,6 +1,6 @@
 import {
   AreaChart, Area, BarChart, Bar, LineChart, Line,
-  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+  XAxis, YAxis, Tooltip, ResponsiveContainer,
 } from 'recharts';
 import { MetricCard } from './MetricCard';
 import {
@@ -17,8 +17,8 @@ function ProposalPipeline() {
   ];
 
   return (
-    <MetricCard title="Proposal Pipeline" subtitle={`${total} total proposals`}>
-      <div className="mb-3 h-3 flex overflow-hidden rounded-full">
+    <MetricCard title="Proposal Pipeline" subtitle={`${total} total proposals`} value={total}>
+      <div className="mb-4 h-3 flex overflow-hidden rounded-full">
         {segments.map((seg) => (
           <div
             key={seg.label}
@@ -27,12 +27,12 @@ function ProposalPipeline() {
           />
         ))}
       </div>
-      <div className="flex gap-4">
+      <div className="flex gap-5">
         {segments.map((seg) => (
           <div key={seg.label} className="flex items-center gap-1.5">
             <div className="h-2 w-2 rounded-full" style={{ backgroundColor: seg.color }} />
             <span className="text-xs text-muted-foreground">{seg.label}</span>
-            <span className="text-xs font-medium text-foreground">{seg.value}</span>
+            <span className="text-xs font-semibold text-foreground">{seg.value}</span>
           </div>
         ))}
       </div>
@@ -42,7 +42,7 @@ function ProposalPipeline() {
 
 function ActiveProjects() {
   return (
-    <MetricCard title="Active Projects" subtitle="Last 7 weeks">
+    <MetricCard title="Active Projects" subtitle="Last 7 weeks" value={18}>
       <div className="h-[140px]">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={activeProjectsChartData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
@@ -60,9 +60,8 @@ function ActiveProjects() {
                 <stop offset="100%" stopColor="hsl(var(--status-completed))" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-            <XAxis dataKey="week" tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
-            <YAxis tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
+            <XAxis dataKey="week" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
+            <YAxis tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
             <Tooltip
               contentStyle={{
                 backgroundColor: 'hsl(var(--card))',
@@ -71,9 +70,9 @@ function ActiveProjects() {
                 fontSize: '12px',
               }}
             />
-            <Area type="monotone" dataKey="progress" stroke="hsl(var(--status-progress))" fill="url(#gradProgress)" strokeWidth={2} />
-            <Area type="monotone" dataKey="waiting" stroke="hsl(var(--status-waiting))" fill="url(#gradWaiting)" strokeWidth={2} />
-            <Area type="monotone" dataKey="completed" stroke="hsl(var(--status-completed))" fill="url(#gradCompleted)" strokeWidth={2} />
+            <Area type="natural" dataKey="progress" stroke="hsl(var(--status-progress))" fill="url(#gradProgress)" strokeWidth={2} />
+            <Area type="natural" dataKey="waiting" stroke="hsl(var(--status-waiting))" fill="url(#gradWaiting)" strokeWidth={2} />
+            <Area type="natural" dataKey="completed" stroke="hsl(var(--status-completed))" fill="url(#gradCompleted)" strokeWidth={2} />
           </AreaChart>
         </ResponsiveContainer>
       </div>
@@ -83,13 +82,12 @@ function ActiveProjects() {
 
 function PendingActions() {
   return (
-    <MetricCard title="Pending Client Actions" subtitle="Requires response">
+    <MetricCard title="Pending Client Actions" subtitle="Requires response" value={10}>
       <div className="h-[140px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={pendingActionsData} layout="vertical" margin={{ top: 5, right: 5, left: 10, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={false} />
-            <XAxis type="number" tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
-            <YAxis dataKey="name" type="category" tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} width={75} />
+            <XAxis type="number" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
+            <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fontWeight: 500 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} width={75} />
             <Tooltip
               contentStyle={{
                 backgroundColor: 'hsl(var(--card))',
@@ -108,13 +106,12 @@ function PendingActions() {
 
 function WeeklyActivity() {
   return (
-    <MetricCard title="Weekly Activity" subtitle="This week">
-      <div className="h-[140px]">
+    <MetricCard title="Weekly Activity" subtitle="This week" value={42}>
+      <div className="h-[120px]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={weeklyActivityData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-            <XAxis dataKey="day" tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
-            <YAxis tick={{ fontSize: 11 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
+            <XAxis dataKey="day" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
+            <YAxis tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
             <Tooltip
               contentStyle={{
                 backgroundColor: 'hsl(var(--card))',
@@ -128,6 +125,20 @@ function WeeklyActivity() {
             <Line type="monotone" dataKey="completed" stroke="hsl(var(--status-completed))" strokeWidth={2} dot={false} />
           </LineChart>
         </ResponsiveContainer>
+      </div>
+      <div className="mt-2 flex gap-4">
+        <div className="flex items-center gap-1.5">
+          <div className="h-1.5 w-1.5 rounded-full bg-status-progress" />
+          <span className="text-[10px] text-muted-foreground">Uploads</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="h-1.5 w-1.5 rounded-full bg-status-approval" />
+          <span className="text-[10px] text-muted-foreground">Approvals</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="h-1.5 w-1.5 rounded-full bg-status-completed" />
+          <span className="text-[10px] text-muted-foreground">Completed</span>
+        </div>
       </div>
     </MetricCard>
   );

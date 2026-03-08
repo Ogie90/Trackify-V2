@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { AvatarStack } from '@/components/shared/AvatarStack';
+import { Separator } from '@/components/ui/separator';
 import { teamMembers } from '@/data/dummy-data';
 import {
   Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList,
@@ -28,7 +29,7 @@ export function TopBar() {
 
       <div className="flex-1" />
 
-      <div className="relative hidden w-64 md:block">
+      <div className="relative hidden w-72 md:block">
         <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           placeholder="Search..."
@@ -36,7 +37,7 @@ export function TopBar() {
         />
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2.5">
         <Button variant="ghost" size="sm" className="hidden text-muted-foreground md:inline-flex">
           Manage
         </Button>
@@ -47,6 +48,7 @@ export function TopBar() {
           <Plus className="h-4 w-4" />
           <span className="hidden sm:inline">Create Proposal</span>
         </Button>
+        <Separator orientation="vertical" className="hidden h-5 lg:block" />
         <AvatarStack members={teamMembers} max={3} className="hidden lg:flex" />
       </div>
     </header>

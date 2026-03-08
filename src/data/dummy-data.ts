@@ -26,6 +26,7 @@ export interface Project {
   fileCount: number;
   lastUpdate: string;
   team: TeamMember[];
+  waitingReason?: string;
 }
 
 export const teamMembers: TeamMember[] = [
@@ -104,6 +105,7 @@ export const projects: Project[] = [
     fileCount: 12,
     lastUpdate: '1 day ago',
     team: [teamMembers[1], teamMembers[3]],
+    waitingReason: 'Waiting for brand review',
   },
   {
     id: '3',
@@ -124,6 +126,7 @@ export const projects: Project[] = [
     fileCount: 36,
     lastUpdate: '3 days ago',
     team: [teamMembers[0], teamMembers[3], teamMembers[4]],
+    waitingReason: 'Client response overdue',
   },
   {
     id: '5',
@@ -169,6 +172,12 @@ export const weeklyActivityData = [
   { day: 'Sat', uploads: 2, approvals: 1, completed: 1 },
   { day: 'Sun', uploads: 1, approvals: 2, completed: 3 },
 ];
+
+export const summaryStats = {
+  awaitingApproval: 7,
+  waitingOnClient: 3,
+  completedThisWeek: 2,
+};
 
 // Kanban columns config
 export const kanbanColumns = [
