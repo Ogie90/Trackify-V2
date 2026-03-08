@@ -33,7 +33,7 @@ const ClientPendingActions = () => {
         <div className="space-y-8">
           <div>
             <p className="text-sm text-muted-foreground mb-1">
-              {client ? `Actions for ${client.name}` : 'Pending Actions'}
+              {client ? `Actions for ${client.company}` : 'Pending Actions'}
             </p>
             <h1 className="text-2xl font-bold text-foreground">Your Review is Needed</h1>
             <p className="mt-1 text-sm text-muted-foreground">
