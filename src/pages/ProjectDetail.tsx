@@ -38,6 +38,12 @@ const ProjectDetail = () => {
   if (!project) return <AppShell><div className="py-20 text-center text-muted-foreground">Project not found.</div></AppShell>;
 
   const linkedProposal = (proposals ?? []).find((p) => p.id === project.proposalId);
+  const clientViewUrl = `${window.location.origin}/projects/${id}/client-view`;
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(clientViewUrl);
+    toast({ title: 'Client project link copied to clipboard' });
+  };
 
   const handleStatusChange = () => {
     toast({
