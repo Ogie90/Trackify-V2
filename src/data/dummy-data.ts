@@ -1,0 +1,180 @@
+export type Status = 'draft' | 'approval' | 'progress' | 'waiting' | 'completed';
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  initials: string;
+  color: string;
+}
+
+export interface Proposal {
+  id: string;
+  proposalId: string;
+  client: string;
+  title: string;
+  price: number;
+  sentDate: string;
+  status: Status;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  client: string;
+  stage: Status;
+  dueDate: string;
+  fileCount: number;
+  lastUpdate: string;
+  team: TeamMember[];
+}
+
+export const teamMembers: TeamMember[] = [
+  { id: '1', name: 'Sarah Chen', initials: 'SC', color: 'bg-violet-500' },
+  { id: '2', name: 'Marcus Webb', initials: 'MW', color: 'bg-blue-500' },
+  { id: '3', name: 'Elena Rossi', initials: 'ER', color: 'bg-emerald-500' },
+  { id: '4', name: 'James Liu', initials: 'JL', color: 'bg-orange-500' },
+  { id: '5', name: 'Ana Torres', initials: 'AT', color: 'bg-pink-500' },
+];
+
+export const proposals: Proposal[] = [
+  {
+    id: '1',
+    proposalId: 'PRO-001',
+    client: 'Bloom Studio',
+    title: 'Website Redesign',
+    price: 12500,
+    sentDate: '2025-03-01',
+    status: 'draft',
+  },
+  {
+    id: '2',
+    proposalId: 'PRO-002',
+    client: 'Northlane',
+    title: 'Brand Guidelines',
+    price: 8200,
+    sentDate: '2025-02-28',
+    status: 'approval',
+  },
+  {
+    id: '3',
+    proposalId: 'PRO-003',
+    client: 'Elevate Dental',
+    title: 'SEO Audit',
+    price: 4800,
+    sentDate: '2025-02-25',
+    status: 'approval',
+  },
+  {
+    id: '4',
+    proposalId: 'PRO-004',
+    client: 'GlobalText',
+    title: 'Translation Package',
+    price: 6300,
+    sentDate: '2025-03-03',
+    status: 'draft',
+  },
+  {
+    id: '5',
+    proposalId: 'PRO-005',
+    client: 'Atelier Forma',
+    title: 'Interior Concept',
+    price: 15000,
+    sentDate: '2025-02-20',
+    status: 'completed',
+  },
+];
+
+export const projects: Project[] = [
+  {
+    id: '1',
+    title: 'Website Redesign',
+    client: 'Bloom Studio',
+    stage: 'progress',
+    dueDate: '2025-04-15',
+    fileCount: 24,
+    lastUpdate: '2 hours ago',
+    team: [teamMembers[0], teamMembers[1], teamMembers[2]],
+  },
+  {
+    id: '2',
+    title: 'Brand Guidelines',
+    client: 'Northlane',
+    stage: 'waiting',
+    dueDate: '2025-03-28',
+    fileCount: 12,
+    lastUpdate: '1 day ago',
+    team: [teamMembers[1], teamMembers[3]],
+  },
+  {
+    id: '3',
+    title: 'SEO Audit',
+    client: 'Elevate Dental',
+    stage: 'progress',
+    dueDate: '2025-04-01',
+    fileCount: 8,
+    lastUpdate: '4 hours ago',
+    team: [teamMembers[2], teamMembers[4]],
+  },
+  {
+    id: '4',
+    title: 'Translation Package',
+    client: 'GlobalText',
+    stage: 'waiting',
+    dueDate: '2025-03-20',
+    fileCount: 36,
+    lastUpdate: '3 days ago',
+    team: [teamMembers[0], teamMembers[3], teamMembers[4]],
+  },
+  {
+    id: '5',
+    title: 'Interior Concept',
+    client: 'Atelier Forma',
+    stage: 'completed',
+    dueDate: '2025-02-28',
+    fileCount: 42,
+    lastUpdate: '1 week ago',
+    team: [teamMembers[1], teamMembers[2]],
+  },
+];
+
+// Analytics data
+export const pipelineData = {
+  draft: 4,
+  approval: 7,
+  approved: 12,
+};
+
+export const activeProjectsChartData = [
+  { week: 'W1', progress: 3, waiting: 1, completed: 0 },
+  { week: 'W2', progress: 5, waiting: 2, completed: 1 },
+  { week: 'W3', progress: 4, waiting: 3, completed: 2 },
+  { week: 'W4', progress: 6, waiting: 2, completed: 3 },
+  { week: 'W5', progress: 5, waiting: 4, completed: 4 },
+  { week: 'W6', progress: 7, waiting: 3, completed: 5 },
+  { week: 'W7', progress: 8, waiting: 2, completed: 6 },
+];
+
+export const pendingActionsData = [
+  { name: 'Approvals', value: 5, fill: 'hsl(33, 100%, 50%)' },
+  { name: 'File Reviews', value: 3, fill: 'hsl(262, 52%, 47%)' },
+  { name: 'Overdue', value: 2, fill: 'hsl(0, 72%, 51%)' },
+];
+
+export const weeklyActivityData = [
+  { day: 'Mon', uploads: 4, approvals: 2, completed: 1 },
+  { day: 'Tue', uploads: 6, approvals: 3, completed: 2 },
+  { day: 'Wed', uploads: 3, approvals: 5, completed: 3 },
+  { day: 'Thu', uploads: 8, approvals: 4, completed: 2 },
+  { day: 'Fri', uploads: 5, approvals: 6, completed: 4 },
+  { day: 'Sat', uploads: 2, approvals: 1, completed: 1 },
+  { day: 'Sun', uploads: 1, approvals: 2, completed: 3 },
+];
+
+// Kanban columns config
+export const kanbanColumns = [
+  { id: 'draft', title: 'Draft Proposals', color: 'hsl(var(--status-draft))' },
+  { id: 'approval', title: 'Awaiting Approval', color: 'hsl(var(--status-approval))' },
+  { id: 'progress', title: 'In Progress', color: 'hsl(var(--status-progress))' },
+  { id: 'waiting', title: 'Waiting on Client', color: 'hsl(var(--status-waiting))' },
+  { id: 'completed', title: 'Completed', color: 'hsl(var(--status-completed))' },
+] as const;
