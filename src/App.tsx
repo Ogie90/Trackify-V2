@@ -22,6 +22,10 @@ import FilesManager from "./pages/FilesManager";
 import WaitingOnClient from "./pages/WaitingOnClient";
 import Activity from "./pages/Activity";
 import ClientProjectView from "./pages/ClientProjectView";
+import ClientFilesView from "./pages/ClientFilesView";
+import ClientPendingActions from "./pages/ClientPendingActions";
+import Notifications from "./pages/Notifications";
+import Billing from "./pages/Billing";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
