@@ -5,7 +5,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { proposals, type Status } from '@/data/dummy-data';
-import { Search, Plus } from 'lucide-react';
+import { Search, Plus, FileText } from 'lucide-react';
+import { EmptyState } from '@/components/shared/EmptyState';
 
 const statusFilters: { value: Status | 'all'; label: string }[] = [
   { value: 'all', label: 'All' },
