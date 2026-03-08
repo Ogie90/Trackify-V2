@@ -53,6 +53,8 @@ const App = () => (
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/projects/:id/client-view" element={<ClientProjectView />} />
+          <Route path="/projects/:id/client-files" element={<ClientFilesView />} />
+          <Route path="/clients/:clientId/actions" element={<ClientPendingActions />} />
           <Route path="/files" element={<FilesManager />} />
           <Route path="/waiting" element={<WaitingOnClient />} />
           <Route path="/activity" element={<Activity />} />
