@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { AvatarStack } from '@/components/shared/AvatarStack';
+import { Separator } from '@/components/ui/separator';
 import { teamMembers } from '@/data/dummy-data';
 import {
   Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList,
