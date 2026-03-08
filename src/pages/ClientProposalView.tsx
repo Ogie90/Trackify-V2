@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { useProposal } from '@/hooks/use-data';
 import { Check, MessageSquare } from 'lucide-react';
+import { StatusBadge } from '@/components/shared/StatusBadge';
 import { useToast } from '@/hooks/use-toast';
 import { PageSkeleton } from '@/components/shared/PageSkeleton';
 
