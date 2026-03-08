@@ -173,6 +173,12 @@ export const weeklyActivityData = [
   { day: 'Sun', uploads: 1, approvals: 2, completed: 3 },
 ];
 
+export const summaryStats = {
+  awaitingApproval: 7,
+  waitingOnClient: 3,
+  completedThisWeek: 2,
+};
+
 // Kanban columns config
 export const kanbanColumns = [
   { id: 'draft', title: 'Draft Proposals', color: 'hsl(var(--status-draft))' },

@@ -6,11 +6,11 @@ export function ViewControls() {
   return (
     <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <Tabs defaultValue="board">
-        <TabsList>
-          <TabsTrigger value="board" className="transition-all duration-150">Board</TabsTrigger>
-          <TabsTrigger value="list" className="transition-all duration-150">List</TabsTrigger>
-          <TabsTrigger value="calendar" className="transition-all duration-150">Calendar</TabsTrigger>
-          <TabsTrigger value="timeline" className="transition-all duration-150">Timeline</TabsTrigger>
+        <TabsList className="bg-muted/60 p-1 rounded-lg">
+          <TabsTrigger value="board" className="rounded-md px-4 data-[state=active]:bg-white data-[state=active]:shadow-sm transition-all duration-150">Board</TabsTrigger>
+          <TabsTrigger value="list" className="rounded-md px-4 data-[state=active]:bg-white data-[state=active]:shadow-sm transition-all duration-150">List</TabsTrigger>
+          <TabsTrigger value="calendar" className="rounded-md px-4 data-[state=active]:bg-white data-[state=active]:shadow-sm transition-all duration-150">Calendar</TabsTrigger>
+          <TabsTrigger value="timeline" className="rounded-md px-4 data-[state=active]:bg-white data-[state=active]:shadow-sm transition-all duration-150">Timeline</TabsTrigger>
         </TabsList>
       </Tabs>
       <Button variant="outline" size="sm" className="gap-1.5 self-start">

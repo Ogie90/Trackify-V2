@@ -37,7 +37,7 @@ export function TopBar() {
         />
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2.5">
         <Button variant="ghost" size="sm" className="hidden text-muted-foreground md:inline-flex">
           Manage
         </Button>
@@ -48,6 +48,7 @@ export function TopBar() {
           <Plus className="h-4 w-4" />
           <span className="hidden sm:inline">Create Proposal</span>
         </Button>
+        <Separator orientation="vertical" className="hidden h-5 lg:block" />
         <AvatarStack members={teamMembers} max={3} className="hidden lg:flex" />
       </div>
     </header>
