@@ -95,13 +95,15 @@ const ClientDetail = () => {
             ) : (
               <div className="space-y-2">
                 {clientProjects.map((p) => (
-                  <div key={p.id} className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-3">
-                    <div>
-                      <p className="text-sm font-medium text-foreground">{p.title}</p>
-                      <p className="text-xs text-muted-foreground">Due {p.dueDate} · {p.fileCount} files</p>
+                  <Link key={p.id} to={`/projects/${p.id}`} className="block">
+                    <div className="flex items-center justify-between rounded-lg border border-border bg-card px-4 py-3 transition-colors hover:bg-accent/50">
+                      <div>
+                        <p className="text-sm font-medium text-foreground">{p.title}</p>
+                        <p className="text-xs text-muted-foreground">Due {p.dueDate} · {p.fileCount} files</p>
+                      </div>
+                      <StatusBadge status={p.stage} />
                     </div>
-                    <StatusBadge status={p.stage} />
-                  </div>
+                  </Link>
                 ))}
               </div>
             )}
